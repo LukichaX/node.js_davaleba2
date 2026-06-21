@@ -3,6 +3,9 @@ const mongoose = require('mongoose');
 const userSchema = new mongoose.Schema({
     username: { type: String, required: true, unique: true },
     password: { type: String, required: true },
+    name: { type: String },
+    email: { type: String },
+    status: { type: String, default: 'active' },
     permits: [{ type: String }]
 }, {
     collection: 'users',
